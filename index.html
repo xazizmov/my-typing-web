@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Type - Typing Test</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="spaceBackground" aria-hidden="true"></canvas>
+<div class="scene-effects" id="sceneEffects" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="orb orb-three"></span>
+    <div class="meteor-scene">
+        <span class="meteor-streak meteor-streak-left"></span>
+        <span class="meteor-streak meteor-streak-right"></span>
+        <span class="impact-ring"></span>
+        <i class="impact-spark spark-one"></i>
+        <i class="impact-spark spark-two"></i>
+        <i class="impact-spark spark-three"></i>
+        <i class="impact-spark spark-four"></i>
+        <i class="impact-spark spark-five"></i>
+        <i class="impact-spark spark-six"></i>
+        <i class="impact-spark spark-seven"></i>
+        <i class="impact-spark spark-eight"></i>
+    </div>
+    <div class="sun-scene">
+        <span class="sun-rays"></span>
+        <span class="setting-sun"></span>
+    </div>
+    <div class="forest-scene">
+        <i class="forest-tree forest-tree-one"></i>
+        <i class="forest-tree forest-tree-two"></i>
+        <i class="forest-tree forest-tree-three"></i>
+        <i class="forest-tree forest-tree-four"></i>
+        <i class="forest-tree forest-tree-five"></i>
+        <span class="wolf-silhouette"><i class="wolf-eyes"></i></span>
+    </div>
+    <div class="rain-scene">
+        <span class="rain-layer rain-layer-far"></span>
+        <span class="rain-layer rain-layer-near"></span>
+    </div>
+    <div class="snow-scene">
+        <i class="snowflake snowflake-one"></i>
+        <i class="snowflake snowflake-two"></i>
+        <i class="snowflake snowflake-three"></i>
+        <i class="snowflake snowflake-four"></i>
+        <i class="snowflake snowflake-five"></i>
+        <i class="snowflake snowflake-six"></i>
+        <i class="snowflake snowflake-seven"></i>
+        <i class="snowflake snowflake-eight"></i>
+        <i class="snowflake snowflake-nine"></i>
+        <i class="snowflake snowflake-ten"></i>
+        <i class="snowflake snowflake-eleven"></i>
+        <i class="snowflake snowflake-twelve"></i>
+    </div>
+    <div class="phantom-scene">
+        <span class="haunt-fog haunt-fog-one"></span>
+        <span class="haunt-fog haunt-fog-two"></span>
+        <span class="haunt-fog haunt-fog-three"></span>
+        <span class="phantom-shadow">
+            <i class="phantom-eyes"></i>
+        </span>
+    </div>
+    <div class="nature-scene">
+        <svg class="flying-bird bird-one" viewBox="0 0 64 32"><path d="M2 23c11-15 18-15 30-2C44 8 52 7 62 12c-12-1-18 5-30 17C20 19 13 17 2 23Z"/></svg>
+        <svg class="flying-bird bird-two" viewBox="0 0 64 32"><path d="M2 23c11-15 18-15 30-2C44 8 52 7 62 12c-12-1-18 5-30 17C20 19 13 17 2 23Z"/></svg>
+        <svg class="flying-bird bird-three" viewBox="0 0 64 32"><path d="M2 23c11-15 18-15 30-2C44 8 52 7 62 12c-12-1-18 5-30 17C20 19 13 17 2 23Z"/></svg>
+        <svg class="flying-bird bird-four" viewBox="0 0 64 32"><path d="M2 23c11-15 18-15 30-2C44 8 52 7 62 12c-12-1-18 5-30 17C20 19 13 17 2 23Z"/></svg>
+    </div>
+    <div class="planet-scene">
+        <div class="orbit-system">
+            <span class="orbit-sun"></span>
+            <span class="orbit-path orbit-path-one"></span>
+            <span class="orbit-path orbit-path-two"></span>
+            <span class="orbit-path orbit-path-three"></span>
+            <span class="orbit-path orbit-path-four"></span>
+            <span class="orbit-motion orbit-motion-one"><i class="orbit-planet planet-one"></i></span>
+            <span class="orbit-motion orbit-motion-two"><i class="orbit-planet planet-two"></i></span>
+            <span class="orbit-motion orbit-motion-three"><i class="orbit-planet planet-three"></i></span>
+            <span class="orbit-motion orbit-motion-four"><i class="orbit-planet planet-four"></i></span>
+        </div>
+    </div>
+</div>
+<div class="mars" id="mars" aria-hidden="true">
+    <div class="mars-surface"></div>
+</div>
+<div class="meteor" id="meteor" aria-hidden="true"></div>
+
+<div class="container" id="app">
+
+    <header>
+        <div class="logo">
+            <img class="brand-planet" src="./speed-logo.png" alt="" aria-hidden="true">
+            <span class="brand-name">Speed Type</span>
+        </div>
+
+        <div class="nav">
+            <span class="best-record" id="bestRecord">BEST 0</span>
+            <button type="button" class="home-button" id="homeButton">Asosiy</button>
+            <button type="button" class="home-button return-home-button" id="returnHomeButton">Asosiyga qaytish</button>
+            <button type="button" class="account-button" id="accountButton">
+                Akkaunt
+            </button>
+            <button type="button" class="premium-button" id="premiumButton" aria-haspopup="dialog">
+                <span aria-hidden="true">✦</span> Premium
+            </button>
+        </div>
+    </header>
+
+    <div class="settings">
+
+        <div class="setting-group">
+            <button type="button" class="setting active" id="punctuation">@ punctuation</button>
+            <button type="button" class="setting" id="numbers"># numbers</button>
+        </div>
+
+        <div class="setting-group">
+            <button type="button" class="setting active" id="wordsMode">◷ words</button>
+            <button type="button" class="setting" id="timeMode">◷ time</button>
+        </div>
+
+        <div class="setting-group">
+            <button type="button" class="setting mode active" data-count="10">10</button>
+            <button type="button" class="setting mode" data-count="25">25</button>
+            <button type="button" class="setting mode" data-count="50">50</button>
+            <button type="button" class="setting mode" data-count="100">100</button>
+        </div>
+
+    </div>
+
+    <div class="appearance-controls" aria-label="Sahifa ko'rinishi">
+        <details class="appearance-menu" id="backgroundMenu">
+            <summary>
+                <span class="appearance-icon" aria-hidden="true">◫</span>
+                <span id="backgroundLabel">Starfield</span>
+            </summary>
+            <div class="appearance-popover" role="menu" aria-label="Fonni tanlash">
+                <button type="button" role="menuitem" data-background="orbs">Meteor Collision</button>
+                <button type="button" role="menuitem" data-background="mesh">Solar Radiance</button>
+                <button type="button" role="menuitem" data-background="grid">Haunted Forest</button>
+                <button type="button" role="menuitem" data-background="starfield" class="selected">Rainfall</button>
+                <button type="button" role="menuitem" data-background="dots">Snowfall</button>
+                <button type="button" role="menuitem" data-background="solid">Phantom Presence</button>
+                <button type="button" role="menuitem" data-background="nature">Nature Flight</button>
+                <button type="button" role="menuitem" data-background="planets">Orbital Planets</button>
+            </div>
+        </details>
+
+        <details class="appearance-menu" id="themeMenu">
+            <summary>
+                <span class="appearance-icon" aria-hidden="true">◉</span>
+                <span id="themeLabel">Deep Space</span>
+            </summary>
+            <div class="appearance-popover" role="menu" aria-label="Rang mavzusini tanlash">
+                <button type="button" role="menuitem" data-theme="cyberpunk">Cyberpunk</button>
+                <button type="button" role="menuitem" data-theme="synthwave">Synthwave</button>
+                <button type="button" role="menuitem" data-theme="dracula">Dracula</button>
+                <button type="button" role="menuitem" data-theme="monokai">Monokai</button>
+                <button type="button" role="menuitem" data-theme="neon">Neon Midnight</button>
+                <button type="button" role="menuitem" data-theme="sunset">Sunset Glow</button>
+                <button type="button" role="menuitem" data-theme="emerald">Emerald Forest</button>
+                <button type="button" role="menuitem" data-theme="pastel">Pastel Dream</button>
+                <button type="button" role="menuitem" data-theme="retro">Retro Arcade</button>
+                <button type="button" role="menuitem" data-theme="minimal">Minimalist Light</button>
+                <button type="button" role="menuitem" data-theme="deep-space" class="selected">Deep Space</button>
+            </div>
+        </details>
+        <button type="button" class="music-toggle" id="musicToggle" aria-pressed="false">♫ Musiqa: o'chirilgan</button>
+    </div>
+    <p class="music-status" id="musicStatus" aria-live="polite"></p>
+
+    <main class="test-area">
+
+        <div class="language">◉ english</div>
+
+        <div class="words" id="words" tabindex="0"></div>
+        <div class="typing-bubbles" id="typingBubbles" aria-hidden="true"></div>
+
+        <div class="race-track" id="raceTrack" aria-label="Type tezroq va mashinalarni yetib o'ting">
+            <div class="race-result" id="raceResult" aria-live="polite">Yugurish!</div>
+            <div class="race-lane">
+                <span class="race-label">1</span>
+                <div class="car-smoke-layer" id="carSmokeLayer" aria-hidden="true"></div>
+                <img class="race-car" id="playerCar" src="./car-yellow.png" alt="Sizning mashinangiz">
+            </div>
+            <div class="race-lane">
+                <span class="race-label">2</span>
+                <img class="race-car rival-car" id="rivalOneCar" src="./car-black.png" alt="Raqib mashinasi">
+            </div>
+            <div class="race-lane">
+                <span class="race-label">3</span>
+                <img class="race-car rival-car" id="rivalTwoCar" src="./car-silver.png" alt="Raqib mashinasi">
+            </div>
+        </div>
+
+    </main>
+
+    <div class="results">
+
+        <div class="result-box">
+            <h2 id="wpm">0</h2>
+            <p>WPM</p>
+        </div>
+
+        <div class="result-box">
+            <h2 id="accuracy">100%</h2>
+            <p>ACCURACY</p>
+        </div>
+
+        <div class="result-box">
+            <h2 id="timer">0</h2>
+            <p id="timerLabel">SECONDS</p>
+        </div>
+
+    </div>
+
+    <div class="restart">
+        <button id="restartBtn">⟳</button>
+    </div>
+
+    <section class="final-results" id="finalResults" aria-live="polite" hidden>
+        <div class="final-primary">
+            <div class="final-stat">
+                <p>WPM</p>
+                <strong id="finalWpm">0</strong>
+            </div>  
+            <div class="final-stat">
+                <p>ACC</p>
+                <strong id="finalAccuracy">100%</strong>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <canvas id="speedChart" role="img" aria-label="Typing speed, raw speed, burst speed, and errors over time"></canvas>
+            <div class="chart-legend" aria-hidden="true">
+                <span><i class="legend-scale"></i> scale</span>
+                <span><i class="legend-raw"></i> raw</span>
+                <span><i class="legend-burst"></i> burst</span>
+                <span><i class="legend-error"></i> errors</span>
+            </div>
+        </div>
+
+        <div class="final-metrics">
+            <div class="final-metric">
+                <p>test type</p>
+                <strong id="finalTestType">words 10<br>english</strong>
+            </div>
+            <div class="final-metric">
+                <p>raw</p>
+                <strong id="finalRaw">0</strong>
+            </div>
+            <div class="final-metric">
+                <p>characters</p>
+                <strong id="finalCharacters">0/0/0/0</strong>
+            </div>
+            <div class="final-metric">
+                <p>consistency</p>
+                <strong id="finalConsistency">100%</strong>
+            </div>
+            <div class="final-metric final-time">
+                <p>time</p>
+                <strong id="finalTime">0s</strong>
+            </div>
+        </div>
+
+        <button class="result-restart" id="resultRestartBtn" type="button">↻ try again</button>
+        <p class="save-result">Sign in to save your result</p>
+    </section>
+
+</div>
+
+<dialog class="account-dialog" id="loginDialog" aria-labelledby="loginTitle">
+    <form class="account-content" id="loginForm">
+        <div class="premium-heading">
+            <div>
+                <p class="premium-eyebrow">SPEED TYPE</p>
+                <h2 id="loginTitle">Admin kirish</h2>
+            </div>
+            <button type="button" class="premium-close" id="loginClose" aria-label="Yopish">×</button>
+        </div>
+        <label class="phone-label" for="loginEmail">Email</label>
+        <input id="loginEmail" class="phone-input" type="email" autocomplete="username" required>
+        <label class="phone-label" for="loginPassword">Parol</label>
+        <input id="loginPassword" class="phone-input" type="password" autocomplete="current-password" required>
+        <button type="submit" class="premium-continue" id="loginSubmit">Kirish</button>
+        <p class="premium-message" id="loginMessage" aria-live="polite"></p>
+    </form>
+</dialog>
+
+<dialog class="account-dialog" id="accountsDialog" aria-labelledby="accountsTitle">
+    <div class="account-content">
+        <div class="premium-heading">
+            <div>
+                <p class="premium-eyebrow">SPEED TYPE</p>
+                <h2 id="accountsTitle">Akkauntlar</h2>
+            </div>
+            <button type="button" class="premium-close" id="accountsClose" aria-label="Yopish">×</button>
+        </div>
+        <div class="account-profile">
+            <span class="account-avatar">A</span>
+            <div>
+                <strong>Admin</strong>
+                <p>admin@speedtype.uz</p>
+            </div>
+            <span class="account-status">Faol</span>
+        </div>
+        <div class="login-history">
+            <strong>Oxirgi kirishlar</strong>
+            <div id="loginHistory"></div>
+        </div>
+        <button type="button" class="logout-button" id="logoutButton">Chiqish</button>
+    </div>
+</dialog>
+
+<dialog class="premium-dialog" id="premiumDialog" aria-labelledby="premiumTitle">
+    <div class="premium-content">
+        <div class="premium-heading">
+            <div>
+                <p class="premium-eyebrow">SPEED TYPE</p>
+                <h2 id="premiumTitle"><span aria-hidden="true">✦</span> Premium</h2>
+            </div>
+            <button type="button" class="premium-close" id="premiumClose" aria-label="Yopish">×</button>
+        </div>
+
+        <label class="phone-label" for="phoneNumber">Telefon raqamingiz</label>
+        <input
+            id="phoneNumber"
+            class="phone-input"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="+998 90 123 45 67"
+            aria-describedby="premiumMessage"
+            required
+        >
+
+        <div class="plan-list" role="group" aria-label="Premium tarifini tanlang">
+            <button type="button" class="plan-option" data-plan="monthly" aria-pressed="false">
+                <span class="plan-name">1 oylik Premium</span>
+                <strong>1 000 so'm</strong>
+                <span class="plan-period">oyiga</span>
+            </button>
+            <button type="button" class="plan-option" data-plan="yearly" aria-pressed="false">
+                <span class="plan-name">1 yillik Premium</span>
+                <strong>12 000 so'm</strong>
+                <span class="plan-period">yiliga</span>
+            </button>
+        </div>
+
+        <div class="premium-benefit">
+            <strong>Premium nima beradi?</strong>
+            <p>Ko'proq ball to'plash va levelni tezroq oshirish imkoniyati.</p>
+        </div>
+
+        <button type="button" class="premium-continue" id="premiumContinue" disabled>
+            Davom etish
+        </button>
+        <p class="premium-message" id="premiumMessage" aria-live="polite">
+            Tarifni tanlab, telefon raqamingizni kiriting.
+        </p>
+    </div>
+</dialog>
+
+<dialog class="level-dialog" id="levelDialog" aria-labelledby="levelTitle">
+    <div class="level-content">
+        <div class="level-heading">
+            <div>
+                <p class="premium-eyebrow">SPEED TYPE</p>
+                <h2 id="levelTitle">Level ko'tarish</h2>
+            </div>
+            <button type="button" class="premium-close" id="levelClose" aria-label="Yopish">×</button>
+        </div>
+        <strong class="level-current" id="levelCurrent">LVL 1</strong>
+        <div class="level-progress-label">
+            <span>Keyingi level</span>
+            <strong id="levelPointText">0 / 5 ball</strong>
+        </div>
+        <div
+            class="level-progress-track"
+            id="levelProgress"
+            role="progressbar"
+            aria-label="Keyingi level uchun ball"
+            aria-valuemin="0"
+            aria-valuemax="5"
+            aria-valuenow="0"
+        >
+            <span id="levelProgressFill"></span>
+        </div>
+        <p class="level-instructions">Har 50 ta to'g'ri belgi uchun 1 ball oling. Yangi tezlik rekordi yana 1 ball beradi. 5 ball yig'ilganda level ko'tariladi.</p>
+        <button type="button" class="level-up-button" id="levelUpButton">Lvl ko'tarish</button>
+    </div>
+</dialog>
+
+<footer>
+    <div>◉ speed type dark &nbsp; v1.0.0</div>
+</footer>
+
+<script src="./script.js"></script>
+
+</body>
+</html>
